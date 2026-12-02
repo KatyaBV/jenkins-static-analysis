@@ -1,20 +1,21 @@
-import os
-import sys
-
-
 def classify_risk(score):
-    unused_variable = 100
+    """Classify cybersecurity risk based on its score."""
+    if not 0 <= score <= 100:
+        raise ValueError("Score must be between 0 and 100")
 
     if score >= 75:
         return "High"
-    elif score >= 40:
+
+    if score >= 40:
         return "Medium"
-    else:
-        return "Low"
+
+    return "Low"
 
 
 def main():
-    print(undefined_variable)
+    """Run risk classification example."""
+    score = 85
+    print(classify_risk(score))
 
 
 if __name__ == "__main__":
