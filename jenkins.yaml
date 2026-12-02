@@ -1,0 +1,49 @@
+jenkins:
+  systemMessage: "Static Code Analysis CI/CD Laboratory"
+
+  numExecutors: 0
+  mode: EXCLUSIVE
+
+  securityRealm:
+    local:
+      allowsSignup: false
+      users:
+        - id: "admin"
+          password: "${JENKINS_ADMIN_PASSWORD}"
+        - id: "viewer"
+          password: "${JENKINS_VIEWER_PASSWORD}"
+
+  authorizationStrategy:
+    globalMatrix:
+      entries:
+        - user:
+            name: "admin"
+            permissions:
+              - "Overall/Administer"
+        - user:
+            name: "viewer"
+            permissions:
+              - "Overall/Read"
+              - "Job/Read"
+              - "View/Read"
+
+  crumbIssuer:
+    standard: {}
+
+  nodes:
+    - permanent:
+        name: "python-agent"
+        remoteFS: "/home/jenkins/agent"
+        numExecutors: 1
+        labelString: "python"
+        mode: EXCLUSIVE
+        launcher:
+          inbound:
+            workDirSettings:
+              disabled: false
+              internalDir: "remoting"
+              failIfWorkDirIsMissing: false
+
+unclassified:
+  location:
+    url: "http://localhost:8080/"

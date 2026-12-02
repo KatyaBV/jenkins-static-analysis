@@ -1,0 +1,17 @@
+[MAIN]
+fail-under=8.0
+
+[FORMAT]
+max-line-length=100
+
+[DESIGN]
+max-args=5
+max-branches=12
+
+[REPORTS]
+reports=yes
+score=yes
+
+[MESSAGES CONTROL]
+enable=all
+disable=duplicate-code
